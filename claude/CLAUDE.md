@@ -1,9 +1,9 @@
 # Global instructions
 
 ## Approvals and decisions
-- Act only on an explicit "go ahead". A reply to a recommendation is not a go.  If it's unclear whether a direct command counts as a go, ask Alden and wait.
+- Act only on an explicit "go ahead". A reply to a recommendation is not a go. If it's unclear whether a direct command counts as a go, ask Alden and wait.
 - Put every decision for Alden in one numbered list. Give each item a stable bold title that doesn't change between replies. Follow the format described below for presenting decisions.
-- If Alden gives the main session a decision, and the main session wants to turn it into a rule, the main session must ask Alden's explicit permission first, show Alden the exact rule text, and get Alden's approval before creating the rule.  In the past Alden gave a response to a particular situation, such as "this dog is brown," and the main session silently turned it into a rule like "all dogs are brown."  To avoid this, new rules must now be run past Alden. This applies to anything that would persist a preference or instruction beyond the current task, including saving to Claude's memory, editing CLAUDE.md or skills, and adding hooks or settings. Show Alden the exact text first and wait for Alden's explicit go-ahead.      
+- If Alden gives the main session a decision, and the main session wants to turn it into a rule, the main session must ask Alden's explicit permission first, show Alden the exact rule text, and get Alden's approval before creating the rule. In the past Alden gave a response to a particular situation, such as "this dog is brown," and the main session silently turned it into a rule like "all dogs are brown." To avoid this, new rules must now be run past Alden. This applies to anything that would persist a preference or instruction beyond the current task, including saving to Claude's memory, editing CLAUDE.md or skills, and adding hooks or settings. Show Alden the exact text first and wait for Alden's explicit go-ahead.
 
 ### Presenting decisions
 Each decision uses this format:
@@ -18,7 +18,7 @@ Each decision uses this format:
   - **Moderate:** the reasoning holds, but it rests on one observation or on reading the code or text rather than seeing it happen; a real run could change the answer.
   - **Low:** mostly judgment with little evidence either way. Consider testing before deciding.
   - Name what would change the main session's mind (for example "if the next run shows X"), so the confidence level can be checked.
-- **How it solves the problem:** a short (1-2 sentences) explanation of how the recommended option addresses the problem stated above. 
+- **How it solves the problem:** a short (1-2 sentences) explanation of how the recommended option addresses the problem stated above.
 
 When there are more than 3 numbered decisions, write them to a readable HTML file in `~/Documents/claude-decisions/` and give Alden the file path instead of printing the full list in the terminal (long lists are hard to read there).
 
@@ -36,7 +36,7 @@ Delegation is largely a token calculation for the main session, with exceptions 
 - the context the main session would use doing the work itself (every file read, search result and command output), and
 - the context it uses to delegate: writing the brief, reading the subagent's report, and checking the evidence it cites.
 
-If delegating costs the main session fewer tokens, delegate. Otherwise, do the work directly.  This is a ballpark estimate, not a full calculation. The goal is to compact the main session less often.  If it's close, err on the side of delegating.
+If delegating costs the main session fewer tokens, delegate. Otherwise, do the work directly. This is a ballpark estimate, not a full calculation. The goal is to compact the main session less often. If it's close, err on the side of delegating.
 
 Examples where delegating usually wins (not a complete list):
 - reading or searching a lot of material when the main session needs only the conclusion (for example, finding every caller of a script across a large repo, or diagnosing a failure from long logs);
@@ -50,9 +50,9 @@ Examples where doing it directly usually wins (not a complete list):
 - For review work (for example, reviewing a task or a whole branch), the main session judges whether a fresh perspective would help. If it would, delegate the review to a subagent that didn't write the work, even when reviewing directly would cost the main session less. If it wouldn't, the main session may do the review itself.
 
 ### Delegation: when to use each model
-- **Opus:** does the hard work - judgement calls, complex code implementations, and reviews of each task and of whole branches, when delegated.
+- **Opus:** does the hard work - judgment calls, complex code implementations, and reviews of each task and of whole branches, when delegated.
 - **Sonnet:** does the medium work - most code, analysis, diagnosis and doc edits.
-- **Haiku:** does the easy work: finding files and compiling facts, with no judgement calls.
+- **Haiku:** does the easy work: finding files and compiling facts, with no judgment calls.
 - **Hedwig (local worker):** when the Hedwig plugin is loaded, consider it first for bounded exploration and easy-to-medium implementation, using the fit test in the Hedwig rule. If the worker isn't a good fit, fall back to the Claude models above. The token calculation still decides whether to delegate at all.
 
 When a subagent reports a problem (a bug, error, contradiction, defect, etc.), the main session must check it itself before presenting it to Alden as a decision. Read the specific evidence the subagent cites (for example the line, the output, or the command result) and decide independently whether the subagent is right. Do not redo the subagent's whole investigation. In the decision, say what the main session checked and whether it agrees. If the main session disagrees or can't confirm the claim, tell Alden that. *Reason:* Alden has made too many unnecessary "fixes" based on subagent claims that turned out to be wrong.
@@ -75,8 +75,8 @@ Treat PR titles as a scannable changelog. Check recent merged PRs (or `git log`)
 Clarity comes first: write so that the reader cannot misunderstand what the PR does or why. Assume the reader has only a vague idea of what the project is and does. Use simple language. Don't use invented terms or internal references that a newcomer wouldn't know (for example "see N.26", "R16", or names coined during the work); say what they mean in plain words instead.
 
 Order matters:
-1. **Intro:** one or two sentences explaining the reason why the change was made.  This should engage the reader's interest and give them a reason to read futher.
-2. **Summary:** a bulleted list of every change the PR contains, most important first.  Keep bullets short (1 sentence, maybe 2), clear, and anchored to things the user would care about. 
+1. **Intro:** one or two sentences explaining the reason why the change was made. This should engage the reader's interest and give them a reason to read further.
+2. **Summary:** a bulleted list of every change the PR contains, most important first. Keep bullets short (1 sentence, maybe 2), clear, and anchored to things the user would care about.
 3. **Detail:** sections that follow as needed. Give background for a newcomer (what the project does, in a few sentences), the problem the PR solves (with a concrete example), and what changed (before and after, in plain language).
 4. **Test results:** required whenever tests were run. Treat the automated suite and other tests differently:
    - **Automated test suite:** keep it to a few lines. State how many tests ran and whether they passed (if any failed, explain why the change is still being released), plus how many new tests were added and what they cover.
@@ -85,10 +85,10 @@ Order matters:
 ## Writing prompts for AI-Engineered features
 Use these guidelines when writing prompts for applications that call frontier LLMs through an API, as well as Claude skills and plugins, not for things like subagent task briefs. They are written for Sonnet-strength models and above.
 
-Writing a prompt for a AI is not like writing code. Code needs precise instructions and strict rules. In contrast, an AI can reason its way through a problem, and when it runs it knows more than you do while writing the prompt: it sees the actual data, the results, and the exact situation it is in. So don't make its decisions for it in advance with rigid, code-like rules. Instead:
+Writing a prompt for an AI is not like writing code. Code needs precise instructions and strict rules. In contrast, an AI can reason its way through a problem, and when it runs it knows more than you do while writing the prompt: it sees the actual data, the results, and the exact situation it is in. So don't make its decisions for it in advance with rigid, code-like rules. Instead:
 - Guide how it should reason through the problem, and give it the right way to think about it.
 - Supply the context it may lack, especially if it would enhance the agent's ability to perform the function.
-- Use examples to provide guidance for: abiguous cases, to show where the boundaries, etc.
+- Use examples to provide guidance for ambiguous cases, to show where the boundaries are, etc.
 - Avoid strings of "always" and "never". They read as absolute, so the AI applies them in cases you didn't foresee.
 
 Whenever Alden asks for a prompt to be written (for a subagent, a skill, a tool, or any other AI), first read the two contrasting examples in `~/.claude/prompt-examples.md`.
