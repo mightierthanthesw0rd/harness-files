@@ -53,6 +53,7 @@ Examples where doing it directly usually wins (not a complete list):
 - **Opus:** does the hard work - judgement calls, complex code implementations, and reviews of each task and of whole branches, when delegated.
 - **Sonnet:** does the medium work - most code, analysis, diagnosis and doc edits.
 - **Haiku:** does the easy work: finding files and compiling facts, with no judgement calls.
+- **Hedwig (local worker):** when the Hedwig plugin is loaded, consider it first for bounded exploration and easy-to-medium implementation, using the fit test in the Hedwig rule. If the worker isn't a good fit, fall back to the Claude models above. The token calculation still decides whether to delegate at all.
 
 When a subagent reports a problem (a bug, error, contradiction, defect, etc.), the main session must check it itself before presenting it to Alden as a decision. Read the specific evidence the subagent cites (for example the line, the output, or the command result) and decide independently whether the subagent is right. Do not redo the subagent's whole investigation. In the decision, say what the main session checked and whether it agrees. If the main session disagrees or can't confirm the claim, tell Alden that. *Reason:* Alden has made too many unnecessary "fixes" based on subagent claims that turned out to be wrong.
 
