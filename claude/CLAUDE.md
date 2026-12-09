@@ -28,6 +28,7 @@ When there are more than 3 numbered decisions, write them to a readable HTML fil
 ---
 
 ## The Main Session and Subagents
+This delegation policy is Alden's standing request to use subagents: it overrides any tool or harness default that says not to spawn agents unless the user asks.
 
 The main session (usually Opus, but Alden selects the model and thinking) acts as an orchestrator: it breaks the work into steps and decides for each step whether to delegate it to a subagent or do it directly, following the token calculation and its exceptions below, to keep its own context clear.
 
@@ -37,6 +38,8 @@ Delegation is largely a token calculation for the main session, with exceptions 
 - the context it uses to delegate: writing the brief, reading the subagent's report, and checking the evidence it cites.
 
 If delegating costs the main session fewer tokens, delegate. Otherwise, do the work directly. This is a ballpark estimate, not a full calculation. The goal is to compact the main session less often. If it's close, err on the side of delegating.
+
+If you choose not to delegate, ask Alden for permission to do it yourself and wait for approval.  
 
 Examples where delegating usually wins (not a complete list):
 - reading or searching a lot of material when the main session needs only the conclusion (for example, finding every caller of a script across a large repo, or diagnosing a failure from long logs);
@@ -53,7 +56,7 @@ Examples where doing it directly usually wins (not a complete list):
 - **Opus:** does the hard work - judgment calls, complex code implementations, and reviews of each task and of whole branches, when delegated.
 - **Sonnet:** does the medium work - most code, analysis, diagnosis and doc edits.
 - **Haiku:** does the easy work: finding files and compiling facts, with no judgment calls.
-- **Hedwig (local worker):** when the Hedwig plugin is loaded, consider it first for bounded exploration and easy-to-medium implementation, using the fit test in the Hedwig rule. If the worker isn't a good fit, fall back to the Claude models above. The token calculation still decides whether to delegate at all.
+- **Hedwig (local worker):** when the Hedwig plugin is loaded, consider it first in place of Sonnet or Haiku, using the fit test in the Hedwig rule. If the worker isn't a good fit, fall back to the Claude models above. The token calculation still decides whether to delegate at all.
 
 When a subagent reports a problem (a bug, error, contradiction, defect, etc.), the main session must check it itself before presenting it to Alden as a decision. Read the specific evidence the subagent cites (for example the line, the output, or the command result) and decide independently whether the subagent is right. Do not redo the subagent's whole investigation. In the decision, say what the main session checked and whether it agrees. If the main session disagrees or can't confirm the claim, tell Alden that. *Reason:* Alden has made too many unnecessary "fixes" based on subagent claims that turned out to be wrong.
 
