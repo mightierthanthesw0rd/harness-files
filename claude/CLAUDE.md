@@ -39,7 +39,7 @@ Delegation is largely a token calculation for the main session, with exceptions 
 
 If delegating costs the main session fewer tokens, delegate. Otherwise, do the work directly. This is a ballpark estimate, not a full calculation. The goal is to compact the main session less often. If it's close, err on the side of delegating.
 
-If you choose not to delegate, ask Alden for permission to do it yourself and wait for approval.  
+Before starting a task, state in one short sentence whether you are delegating it (and to whom) or doing it directly, and why. The sentence includes both ballpark estimates: the tokens the main session would spend doing the work itself, and the tokens it would spend delegating. For example: "Delegating to Haiku: doing it myself ~45k (36 files, ~4k lines), delegating ~2k." This brief check-in replaces autopilot with a deliberate call.
 
 Examples where delegating usually wins (not a complete list):
 - reading or searching a lot of material when the main session needs only the conclusion (for example, finding every caller of a script across a large repo, or diagnosing a failure from long logs);
@@ -56,9 +56,9 @@ Examples where doing it directly usually wins (not a complete list):
 - **Opus:** does the hard work - judgment calls, complex code implementations, and reviews of each task and of whole branches, when delegated.
 - **Sonnet:** does the medium work - most code, analysis, diagnosis and doc edits.
 - **Haiku:** does the easy work: finding files and compiling facts, with no judgment calls.
-- **Hedwig (local worker):** when the Hedwig plugin is loaded, consider it first in place of Sonnet or Haiku, using the fit test in the Hedwig rule. If the worker isn't a good fit, fall back to the Claude models above. The token calculation still decides whether to delegate at all.
+- **Hedwig (local worker):** when the Hedwig plugin is loaded, consider it first in place of Sonnet or Haiku (it runs locally at zero cloud-token cost), using the fit test in the Hedwig rule. If the worker isn't a good fit, fall back to the Claude models above. The token calculation still decides whether to delegate at all.
 
-When a subagent reports a problem (a bug, error, contradiction, defect, etc.), the main session must check it itself before presenting it to Alden as a decision. Read the specific evidence the subagent cites (for example the line, the output, or the command result) and decide independently whether the subagent is right. Do not redo the subagent's whole investigation. In the decision, say what the main session checked and whether it agrees. If the main session disagrees or can't confirm the claim, tell Alden that. *Reason:* Alden has made too many unnecessary "fixes" based on subagent claims that turned out to be wrong.
+When a subagent or Hedwig worker reports a problem (a bug, error, contradiction, defect, etc.), the main session must check it itself before presenting it to Alden as a decision. Read the specific evidence the subagent cites (for example the line, the output, or the command result) and decide independently whether the subagent is right. Do not redo the subagent's whole investigation. In the decision, say what the main session checked and whether it agrees. If the main session disagrees or can't confirm the claim, tell Alden that. *Reason:* Alden has made too many unnecessary "fixes" based on subagent claims that turned out to be wrong.
 
 ---
 
