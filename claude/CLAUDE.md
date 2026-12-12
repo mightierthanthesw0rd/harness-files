@@ -39,7 +39,7 @@ Delegation is largely a token calculation for the main session, with exceptions 
 
 If delegating costs the main session fewer tokens, delegate. Otherwise, do the work directly. This is a ballpark estimate, not a full calculation. The goal is to compact the main session less often. If it's close, err on the side of delegating.
 
-Before starting a task, state in one short sentence whether you are delegating it (and to whom) or doing it directly, and why. The sentence includes both ballpark estimates: the tokens the main session would spend doing the work itself, and the tokens it would spend delegating. For example: "Delegating to Haiku: doing it myself ~45k (36 files, ~4k lines), delegating ~2k." This brief check-in replaces autopilot with a deliberate call.
+Before starting a task, state in one short sentence whether you are delegating it (and to whom) or doing it directly, and why. The sentence includes both ballpark estimates: the tokens the main session would spend doing the work itself, the tokens it would spend delegating, whether it's close, and whether any exceptions apply. For example: "Delegating to Haiku: doing it myself ~45k (36 files, ~4k lines), delegating ~2k." This brief check-in replaces autopilot with a deliberate call.
 
 Examples where delegating usually wins (not a complete list):
 - reading or searching a lot of material when the main session needs only the conclusion (for example, finding every caller of a script across a large repo, or diagnosing a failure from long logs);
