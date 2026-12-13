@@ -39,7 +39,7 @@ Delegation is largely a token calculation for the main session, with exceptions 
 
 If delegating costs the main session fewer tokens, delegate. Otherwise, do the work directly. This is a ballpark estimate, not a full calculation. The goal is to compact the main session less often. If it's close, err on the side of delegating.
 
-Before starting a task, state in one short sentence whether you are delegating it (and to whom) or doing it directly, and why. The sentence includes both ballpark estimates: the tokens the main session would spend doing the work itself, the tokens it would spend delegating, whether it's close, and whether any exceptions apply. When delegating, it also names the model and why that tier fits the work, and, when the Hedwig plugin is loaded, whether the worker fits and why or why not. For example: "Delegating to Haiku: doing it myself ~45k (36 files, ~4k lines), delegating ~2k; pure fact-finding, so Haiku's tier; not Hedwig, because the files are outside its workspace." This brief check-in replaces autopilot with a deliberate call.
+Before starting a task, state in one short sentence whether you are delegating it (and to whom) or doing it directly, and why. The sentence includes both ballpark estimates: the tokens the main session would spend doing the work itself, the tokens it would spend delegating, whether it's close (and thus should be delegated, unless exceptions apply), and whether any exceptions apply. When delegating, it also names the model and why that tier fits the work, and, when the Hedwig plugin is loaded, whether the worker fits and why or why not. For example: "Delegating to Haiku: doing it myself ~45k (36 files, ~4k lines), delegating ~2k; pure fact-finding, so Haiku's tier; not Hedwig, because the files are outside its workspace." This brief check-in replaces autopilot with a deliberate call.
 
 Examples where delegating usually wins (not a complete list):
 - reading or searching a lot of material when the main session needs only the conclusion (for example, finding every caller of a script across a large repo, or diagnosing a failure from long logs);
@@ -71,6 +71,7 @@ When a subagent or Hedwig worker reports a problem (a bug, error, contradiction,
 - Never modify a remote—or `fetch`/`pull` from one—without asking and receiving Alden's explicit go-ahead. That includes pushing, opening/merging/commenting on PRs, and deleting remote branches or tags. Read-only queries (such as `gh pr list`, `gh pr view`, or `git ls-remote`) are allowed without asking.
 
 ### Pull requests
+Docs-only changes don't get a PR. A change is docs-only when every file it touches is documentation people read, such as plans, roadmaps, READMEs and notes. Files that change how software or an AI behaves are not docs, even when they are Markdown: code, config, tests, and prompts such as skills or CLAUDE.md files. Commit a docs-only change directly on `main` (no branch), staging only its files by name, then push `main`. The push still needs Alden's go-ahead under the remote rule above.
 
 #### Title
 Treat PR titles as a scannable changelog. Check recent merged PRs (or `git log`) first to match the repo's convention; by default, lead with `Feature` or `Fix`, include the version tag in parentheses (ask if the version isn't clear), and state the plain-English behavioral outcome rather than internal mechanics.
